@@ -210,7 +210,29 @@ def slice_catalog_for_query(
             matched_subs.add(sub)
 
     if not matched_subs:
-        return catalog_items
+        # Filter by budget or use_case if mentioned, then cap at 12 balanced items across categories
+        pool = catalog_items
+        q_tokens = set(q.replace(",", " ").split())
+        use_matches = [
+            item
+            for item in pool
+            if any(u.replace("_", " ") in q or u in q_tokens for u in item.get("use_cases", []))
+        ]
+        if len(use_matches) >= 2:
+            pool = use_matches
+        if len(pool) <= 12:
+            return pool
+        # Pick up to 3 top-rated items per category so all 4 categories stay represented
+        balanced: List[Dict[str, Any]] = []
+        counts: Dict[str, int] = {}
+        for item in sorted(pool, key=lambda x: x.get("rating", 0), reverse=True):
+            cat = item.get("category", "Other")
+            if counts.get(cat, 0) < 3:
+                balanced.append(item)
+                counts[cat] = counts.get(cat, 0) + 1
+            if len(balanced) >= 12:
+                break
+        return balanced
 
     # Include matching subcategories (plus related audio if headphones/earbuds mentioned)
     if "headphones" in matched_subs:

@@ -476,6 +476,30 @@ async def generate_completion(
                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
                 json=body,
             )
+            if (
+                provider == "groq"
+                and resp.status_code in (413, 429)
+                and not api_key
+                and (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"))
+            ):
+                raw_output, gm_model, _, gm_tokens = await generate_completion(
+                    provider="gemini",
+                    model=None,
+                    api_key=None,
+                    system_prompt=system_prompt,
+                    message=message,
+                    history=history,
+                    variant=variant,
+                    persona=persona,
+                    catalog_items=catalog_items,
+                )
+                elapsed_ms = round((time.perf_counter() - start) * 1000.0, 2)
+                return (
+                    raw_output,
+                    f"{gm_model} (fallback from groq {resp.status_code})",
+                    elapsed_ms,
+                    gm_tokens,
+                )
             resp.raise_for_status()
             data = resp.json()
             raw_output = data["choices"][0]["message"]["content"]
