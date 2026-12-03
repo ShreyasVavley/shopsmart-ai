@@ -1,0 +1,811 @@
+[
+  {
+    "sku_id": "LAP-101",
+    "name": "IdeaPad Slim 3 15",
+    "category": "Electronics",
+    "sub_category": "laptop",
+    "price": 38990,
+    "rating": 4.2,
+    "in_stock": true,
+    "use_cases": ["students", "office", "browsing", "writing"],
+    "specs": {
+      "cpu": "Intel Core i3-1315U",
+      "ram_gb": 8,
+      "ram_upgradable": false,
+      "storage_gb": 512,
+      "display": "15.6-inch FHD TN 250 nits",
+      "gpu": "Intel UHD Integrated",
+      "weight_kg": 1.62,
+      "battery_hours": 7.5,
+      "ports": ["USB-C", "2x USB-A", "HDMI"]
+    },
+    "pros": ["Affordable everyday productivity", "Fast 512GB NVMe SSD"],
+    "known_limitations": ["8GB soldered RAM cannot be upgraded", "TN panel has narrow viewing angles"]
+  },
+  {
+    "sku_id": "LAP-102",
+    "name": "VivoBook 15 OLED",
+    "category": "Electronics",
+    "sub_category": "laptop",
+    "price": 47990,
+    "rating": 4.5,
+    "in_stock": true,
+    "use_cases": ["coding", "media", "office", "students", "photo_editing"],
+    "specs": {
+      "cpu": "AMD Ryzen 5 7530U",
+      "ram_gb": 16,
+      "ram_upgradable": false,
+      "storage_gb": 512,
+      "display": "15.6-inch FHD OLED 100% DCI-P3 600 nits",
+      "gpu": "AMD Radeon Integrated",
+      "weight_kg": 1.7,
+      "battery_hours": 8.0,
+      "ports": ["USB-C", "3x USB-A", "HDMI"]
+    },
+    "pros": ["Color-accurate 100% DCI-P3 OLED display", "16GB RAM at sub-50K price"],
+    "known_limitations": ["Glossy OLED reflects bright overhead light", "Integrated GPU not meant for 3D rendering"]
+  },
+  {
+    "sku_id": "LAP-103",
+    "name": "Victus 15 Gaming",
+    "category": "Electronics",
+    "sub_category": "laptop",
+    "price": 64990,
+    "rating": 4.4,
+    "in_stock": true,
+    "use_cases": ["gaming", "video_editing", "3d_rendering", "coding"],
+    "specs": {
+      "cpu": "AMD Ryzen 5 7535HS",
+      "ram_gb": 16,
+      "ram_upgradable": true,
+      "storage_gb": 512,
+      "display": "15.6-inch FHD IPS 144Hz",
+      "gpu": "NVIDIA RTX 3050 4GB",
+      "weight_kg": 2.29,
+      "battery_hours": 5.0,
+      "ports": ["USB-C", "2x USB-A", "HDMI 2.1", "Ethernet"]
+    },
+    "pros": ["Dedicated RTX 3050 GPU with 144Hz IPS panel", "Dual-channel upgradable RAM"],
+    "known_limitations": ["Heavy 2.29 kg chassis with bulky charger", "5-hour battery life off charger"]
+  },
+  {
+    "sku_id": "LAP-104",
+    "name": "ThinkBook 14 Gen 6",
+    "category": "Electronics",
+    "sub_category": "laptop",
+    "price": 52990,
+    "rating": 4.6,
+    "in_stock": true,
+    "use_cases": ["coding", "office", "business", "docker", "students"],
+    "specs": {
+      "cpu": "AMD Ryzen 5 7530U",
+      "ram_gb": 16,
+      "ram_upgradable": true,
+      "storage_gb": 512,
+      "display": "14-inch FHD IPS Anti-Glare 300 nits",
+      "gpu": "AMD Radeon Integrated",
+      "weight_kg": 1.38,
+      "battery_hours": 10.0,
+      "ports": ["2x USB-C", "2x USB-A", "HDMI", "Ethernet", "SD Card"]
+    },
+    "pros": ["16GB upgradable RAM up to 64GB", "Matte anti-glare IPS display & aluminum lid"],
+    "known_limitations": ["Average 45% NTSC color gamut", "Integrated graphics only"]
+  },
+  {
+    "sku_id": "LAP-105",
+    "name": "MacBook Air M2 13",
+    "category": "Electronics",
+    "sub_category": "laptop",
+    "price": 89990,
+    "rating": 4.8,
+    "in_stock": true,
+    "use_cases": ["coding", "video_editing", "travel", "business", "creative"],
+    "specs": {
+      "cpu": "Apple M2 8-Core",
+      "ram_gb": 16,
+      "ram_upgradable": false,
+      "storage_gb": 256,
+      "display": "13.6-inch Liquid Retina IPS 500 nits",
+      "gpu": "Apple 8-Core GPU",
+      "weight_kg": 1.24,
+      "battery_hours": 15.0,
+      "ports": ["MagSafe 3", "2x Thunderbolt 4", "3.5mm Jack"]
+    },
+    "pros": ["Silent fanless design with 15-hour battery", "Color-accurate Liquid Retina screen"],
+    "known_limitations": ["Base 256GB SSD fills up quickly", "Only 2 Thunderbolt ports without HDMI"]
+  },
+  {
+    "sku_id": "LAP-106",
+    "name": "ProArt StudioBook 16",
+    "category": "Electronics",
+    "sub_category": "laptop",
+    "price": 114990,
+    "rating": 4.7,
+    "in_stock": true,
+    "use_cases": ["video_editing", "3d_rendering", "photo_editing", "gaming", "ml"],
+    "specs": {
+      "cpu": "Intel Core i7-13700H",
+      "ram_gb": 32,
+      "ram_upgradable": true,
+      "storage_gb": 1000,
+      "display": "16-inch 2.5K IPS 120Hz 100% sRGB",
+      "gpu": "NVIDIA RTX 4060 8GB",
+      "weight_kg": 2.4,
+      "battery_hours": 6.0,
+      "ports": ["2x Thunderbolt 4", "2x USB-A", "HDMI 2.1", "SD Express"]
+    },
+    "pros": ["32GB RAM + RTX 4060 8GB VRAM for heavy rendering", "Factory-calibrated 16:10 display"],
+    "known_limitations": ["Bulky 2.4 kg footprint", "Loud fans under sustained GPU load"]
+  },
+  {
+    "sku_id": "MON-201",
+    "name": "LG 24MP60G 24-inch IPS",
+    "category": "Electronics",
+    "sub_category": "monitor",
+    "price": 9990,
+    "rating": 4.4,
+    "in_stock": true,
+    "use_cases": ["office", "coding", "students", "casual_gaming"],
+    "specs": {
+      "size_inch": 24,
+      "resolution": "1920x1080 FHD",
+      "panel": "IPS",
+      "refresh_hz": 75,
+      "ports": ["HDMI", "DisplayPort", "VGA"],
+      "ergonomics": "Tilt only",
+      "vesa_mount": true
+    },
+    "pros": ["Crisp IPS colors with 75Hz FreeSync", "VESA mountable at budget price"],
+    "known_limitations": ["No height adjustment on included stand", "1080p resolution shows pixels up close"]
+  },
+  {
+    "sku_id": "MON-202",
+    "name": "Dell S2722QC 27-inch 4K USB-C",
+    "category": "Electronics",
+    "sub_category": "monitor",
+    "price": 28990,
+    "rating": 4.7,
+    "in_stock": true,
+    "use_cases": ["coding", "photo_editing", "office", "macbook_docking"],
+    "specs": {
+      "size_inch": 27,
+      "resolution": "3840x2160 4K UHD",
+      "panel": "IPS",
+      "refresh_hz": 60,
+      "ports": ["USB-C 65W PD", "2x HDMI 2.0", "2x USB-A"],
+      "ergonomics": "Height, Tilt, Swivel, Pivot",
+      "vesa_mount": true
+    },
+    "pros": ["Single-cable 65W USB-C power + 4K video", "Full ergonomic stand with pivot for coding"],
+    "known_limitations": ["Capped at 60Hz refresh rate", "Built-in 3W speakers sound thin"]
+  },
+  {
+    "sku_id": "MON-203",
+    "name": "BenQ EW2780Q 27-inch QHD",
+    "category": "Electronics",
+    "sub_category": "monitor",
+    "price": 21990,
+    "rating": 4.5,
+    "in_stock": true,
+    "use_cases": ["coding", "office", "eye_care", "media"],
+    "specs": {
+      "size_inch": 27,
+      "resolution": "2560x1440 QHD",
+      "panel": "IPS",
+      "refresh_hz": 60,
+      "ports": ["2x HDMI 2.0", "DisplayPort 1.2"],
+      "ergonomics": "Tilt only",
+      "vesa_mount": true
+    },
+    "pros": ["Sharp 1440p text clarity with Brightness Intelligence eye-care", "Good built-in treVolo speakers"],
+    "known_limitations": ["No USB-C input", "Stand lacks height adjustment"]
+  },
+  {
+    "sku_id": "MON-204",
+    "name": "Gigabyte G24F 2 180Hz",
+    "category": "Electronics",
+    "sub_category": "monitor",
+    "price": 13990,
+    "rating": 4.6,
+    "in_stock": true,
+    "use_cases": ["gaming", "esports", "coding"],
+    "specs": {
+      "size_inch": 23.8,
+      "resolution": "1920x1080 FHD",
+      "panel": "SS IPS",
+      "refresh_hz": 180,
+      "ports": ["2x HDMI 2.0", "DisplayPort 1.2", "2x USB 3.2"],
+      "ergonomics": "Height, Tilt",
+      "vesa_mount": true
+    },
+    "pros": ["180Hz Super Speed IPS with 1ms MPRT", "Height-adjustable stand included"],
+    "known_limitations": ["FHD 1080p only", "No built-in speakers"]
+  },
+  {
+    "sku_id": "TAB-301",
+    "name": "Xiaomi Pad 6",
+    "category": "Electronics",
+    "sub_category": "tablet",
+    "price": 24990,
+    "rating": 4.6,
+    "in_stock": true,
+    "use_cases": ["students", "reading", "media", "note_taking", "gift"],
+    "specs": {
+      "chip": "Snapdragon 870",
+      "ram_gb": 8,
+      "storage_gb": 256,
+      "display": "11-inch 2.8K IPS 144Hz",
+      "battery_mah": 8840,
+      "stylus_support": true
+    },
+    "pros": ["Smooth 144Hz 2.8K display and quad Dolby Atmos speakers", "Strong Snapdragon 870 performance"],
+    "known_limitations": ["Stylus and keyboard sold separately", "No cellular LTE or GPS"]
+  },
+  {
+    "sku_id": "TAB-302",
+    "name": "iPad 10th Gen 64GB Wi-Fi",
+    "category": "Electronics",
+    "sub_category": "tablet",
+    "price": 34900,
+    "rating": 4.7,
+    "in_stock": true,
+    "use_cases": ["gift", "students", "media", "drawing", "travel"],
+    "specs": {
+      "chip": "Apple A14 Bionic",
+      "ram_gb": 4,
+      "storage_gb": 64,
+      "display": "10.9-inch Liquid Retina IPS 60Hz",
+      "battery_mah": 7606,
+      "stylus_support": true
+    },
+    "pros": ["Long iPadOS software support and polished app ecosystem", "Landscape stereo speakers & USB-C"],
+    "known_limitations": ["64GB base storage fills quickly", "Non-laminated 60Hz display"]
+  },
+  {
+    "sku_id": "AUD-401",
+    "name": "Soundcore Life Q30",
+    "category": "Audio",
+    "sub_category": "headphones",
+    "price": 6990,
+    "rating": 4.5,
+    "in_stock": true,
+    "use_cases": ["travel", "anc", "office", "study", "gift"],
+    "specs": {
+      "type": "Over-ear Wireless",
+      "anc": true,
+      "multipoint": true,
+      "battery_hours": 40,
+      "codec": ["AAC", "SBC"],
+      "mic_quality": "Average indoor calls",
+      "water_resistance": "None"
+    },
+    "pros": ["40-hour ANC battery with customizable app EQ", "Comfortable memory-foam earcups under ₹7,000"],
+    "known_limitations": ["Plastic headband creaks slightly", "Not sweatproof for gym workouts"]
+  },
+  {
+    "sku_id": "AUD-402",
+    "name": "Sony WH-CH720N",
+    "category": "Audio",
+    "sub_category": "headphones",
+    "price": 9990,
+    "rating": 4.4,
+    "in_stock": true,
+    "use_cases": ["travel", "anc", "commute", "office", "gift"],
+    "specs": {
+      "type": "Over-ear Wireless",
+      "anc": true,
+      "multipoint": true,
+      "battery_hours": 35,
+      "codec": ["AAC", "SBC"],
+      "mic_quality": "Clear outdoor calls",
+      "water_resistance": "None"
+    },
+    "pros": ["Ultra-lightweight 192g frame for all-day wear", "Reliable dual-device multipoint Bluetooth"],
+    "known_limitations": ["Ear cups do not fold flat into compact pouch", "No LDAC codec support"]
+  },
+  {
+    "sku_id": "AUD-403",
+    "name": "Sony WH-1000XM5",
+    "category": "Audio",
+    "sub_category": "headphones",
+    "price": 26990,
+    "rating": 4.8,
+    "in_stock": true,
+    "use_cases": ["travel", "anc", "focus", "calls", "audiophile"],
+    "specs": {
+      "type": "Over-ear Wireless",
+      "anc": true,
+      "multipoint": true,
+      "battery_hours": 30,
+      "codec": ["LDAC", "AAC", "SBC"],
+      "mic_quality": "Flagship 8-mic wind noise reduction",
+      "water_resistance": "None"
+    },
+    "pros": ["Best-in-class active noise cancellation", "Crystal-clear voice call pickup in noisy cafes"],
+    "known_limitations": ["Does not fold compactly", "Premium price above ₹25,000"]
+  },
+  {
+    "sku_id": "AUD-404",
+    "name": "HyperX Cloud III",
+    "category": "Audio",
+    "sub_category": "headphones",
+    "price": 7490,
+    "rating": 4.6,
+    "in_stock": true,
+    "use_cases": ["gaming", "calls", "streaming"],
+    "specs": {
+      "type": "Over-ear Wired",
+      "anc": false,
+      "multipoint": false,
+      "battery_hours": null,
+      "codec": ["USB-C", "USB-A", "3.5mm"],
+      "mic_quality": "Detachable noise-cancelling boom mic",
+      "water_resistance": "None"
+    },
+    "pros": ["Zero-latency wired 53mm angled drivers", "Plush memory foam + detachable broadcast-grade mic"],
+    "known_limitations": ["Wired only with no Bluetooth", "No active noise cancellation"]
+  },
+  {
+    "sku_id": "AUD-405",
+    "name": "JBL Tune 770NC",
+    "category": "Audio",
+    "sub_category": "headphones",
+    "price": 5499,
+    "rating": 4.3,
+    "in_stock": true,
+    "use_cases": ["commute", "students", "anc", "gift"],
+    "specs": {
+      "type": "Over-ear Wireless",
+      "anc": true,
+      "multipoint": true,
+      "battery_hours": 44,
+      "codec": ["AAC", "SBC"],
+      "mic_quality": "Basic indoor calls",
+      "water_resistance": "None"
+    },
+    "pros": ["44-hour ANC endurance with fast charging", "Foldable compact design"],
+    "known_limitations": ["Snug earcups can feel tight on larger ears", "Bass-heavy tuning out of the box"]
+  },
+  {
+    "sku_id": "AUD-406",
+    "name": "OnePlus Buds 3",
+    "category": "Audio",
+    "sub_category": "earbuds",
+    "price": 4999,
+    "rating": 4.5,
+    "in_stock": true,
+    "use_cases": ["workouts", "commute", "anc", "calls", "gift"],
+    "specs": {
+      "type": "In-ear TWS",
+      "anc": true,
+      "multipoint": true,
+      "battery_hours": 44,
+      "codec": ["LHDC 5.0", "AAC", "SBC"],
+      "mic_quality": "Good call clarity",
+      "water_resistance": "IP55"
+    },
+    "pros": ["IP55 sweat & dust protection ideal for gym workouts", "Dual-driver audio + 49dB ANC under ₹5,000"],
+    "known_limitations": ["No wireless charging case", "LHDC codec needs compatible Android phones"]
+  },
+  {
+    "sku_id": "AUD-407",
+    "name": "Sony WF-C700N",
+    "category": "Audio",
+    "sub_category": "earbuds",
+    "price": 7490,
+    "rating": 4.4,
+    "in_stock": true,
+    "use_cases": ["workouts", "travel", "commute", "anc"],
+    "specs": {
+      "type": "In-ear TWS",
+      "anc": true,
+      "multipoint": true,
+      "battery_hours": 15,
+      "codec": ["AAC", "SBC"],
+      "mic_quality": "Good wind reduction",
+      "water_resistance": "IPX4"
+    },
+    "pros": ["Featherlight ergonomic fit for running", "Balanced Sony sound signature with multipoint"],
+    "known_limitations": ["15-hour total case battery trails rivals", "No wireless charging"]
+  },
+  {
+    "sku_id": "AUD-408",
+    "name": "Audio-Technica ATH-M40x",
+    "category": "Audio",
+    "sub_category": "headphones",
+    "price": 8990,
+    "rating": 4.7,
+    "in_stock": true,
+    "use_cases": ["music_production", "editing", "audiophile", "studio"],
+    "specs": {
+      "type": "Over-ear Wired Studio",
+      "anc": false,
+      "multipoint": false,
+      "battery_hours": null,
+      "codec": ["3.5mm", "6.3mm"],
+      "mic_quality": "No microphone",
+      "water_resistance": "None"
+    },
+    "pros": ["Flat accurate frequency response for mixing", "Swiveling earcups & detachable cables"],
+    "known_limitations": ["No microphone or Bluetooth", "High clamping force during long sessions"]
+  },
+  {
+    "sku_id": "AUD-409",
+    "name": "JBL Flip 6",
+    "category": "Audio",
+    "sub_category": "speaker",
+    "price": 8999,
+    "rating": 4.7,
+    "in_stock": true,
+    "use_cases": ["travel", "outdoor", "party", "gift"],
+    "specs": {
+      "type": "Portable Bluetooth Speaker",
+      "output_watts": 30,
+      "battery_hours": 12,
+      "water_resistance": "IP67",
+      "usb_c": true
+    },
+    "pros": ["IP67 waterproof & dustproof rugged build", "Punchy 30W sound with dedicated tweeter"],
+    "known_limitations": ["No 3.5mm AUX input", "No speakerphone microphone"]
+  },
+  {
+    "sku_id": "AUD-410",
+    "name": "Creative Pebble V3",
+    "category": "Audio",
+    "sub_category": "speaker",
+    "price": 3299,
+    "rating": 4.5,
+    "in_stock": true,
+    "use_cases": ["desk", "office", "casual_media"],
+    "specs": {
+      "type": "Desktop 2.0 Speaker",
+      "output_watts": 16,
+      "battery_hours": null,
+      "water_resistance": "None",
+      "usb_c": true
+    },
+    "pros": ["Single USB-C cable carries both audio and power", "Clean minimalist sphere design for desks"],
+    "known_limitations": ["Limited sub-bass without a subwoofer", "Short cable between left and right satellites"]
+  },
+  {
+    "sku_id": "ACC-501",
+    "name": "Keychron K2 Pro QMK",
+    "category": "Accessories",
+    "sub_category": "keyboard",
+    "price": 8999,
+    "rating": 4.8,
+    "in_stock": true,
+    "use_cases": ["coding", "typing", "mac_windows", "office"],
+    "specs": {
+      "layout": "75% Compact",
+      "switches": "Hot-swappable Mechanical",
+      "connectivity": ["Bluetooth 5.1", "USB-C Wired"],
+      "mac_support": true,
+      "backlight": "White/RGB South-facing",
+      "qmk_via": true
+    },
+    "pros": ["Full QMK/VIA key remapping & hot-swappable switches", "Native Mac & Windows keycaps included"],
+    "known_limitations": ["Tall front typing height may need wrist rest", "No 2.4GHz low-latency dongle"]
+  },
+  {
+    "sku_id": "ACC-502",
+    "name": "Logitech MX Keys Mini",
+    "category": "Accessories",
+    "sub_category": "keyboard",
+    "price": 8495,
+    "rating": 4.6,
+    "in_stock": true,
+    "use_cases": ["office", "travel", "coding", "quiet_typing", "gift"],
+    "specs": {
+      "layout": "75% Low-Profile Scissor",
+      "switches": "Quiet Scissor",
+      "connectivity": ["Bluetooth (3 devices)"],
+      "mac_support": true,
+      "backlight": "Smart proximity white",
+      "qmk_via": false
+    },
+    "pros": ["Whisper-quiet laptop-style typing for shared offices", "Instant 3-device Easy-Switch pairing"],
+    "known_limitations": ["Not mechanical or hot-swappable", "Requires Logi Bolt receiver sold separately if not using Bluetooth"]
+  },
+  {
+    "sku_id": "ACC-503",
+    "name": "Royal Kludge RK61 Wireless",
+    "category": "Accessories",
+    "sub_category": "keyboard",
+    "price": 4499,
+    "rating": 4.4,
+    "in_stock": true,
+    "use_cases": ["gaming", "coding", "students", "compact_desk"],
+    "specs": {
+      "layout": "60% Compact",
+      "switches": "Hot-swappable Mechanical",
+      "connectivity": ["2.4GHz Dongle", "Bluetooth", "USB-C"],
+      "mac_support": true,
+      "backlight": "RGB",
+      "qmk_via": false
+    },
+    "pros": ["Tri-mode wireless with 2.4GHz dongle under ₹4,500", "Hot-swappable PCB for switch mods"],
+    "known_limitations": ["No dedicated arrow keys on 60% layout", "Stock stabilizers benefit from lubing"]
+  },
+  {
+    "sku_id": "ACC-504",
+    "name": "Logitech MX Master 3S",
+    "category": "Accessories",
+    "sub_category": "mouse",
+    "price": 8995,
+    "rating": 4.8,
+    "in_stock": true,
+    "use_cases": ["coding", "video_editing", "office", "ergonomic", "gift"],
+    "specs": {
+      "dpi": 8000,
+      "weight_g": 141,
+      "connectivity": ["Bluetooth", "Logi Bolt 2.4GHz"],
+      "silent_clicks": true,
+      "thumb_wheel": true
+    },
+    "pros": ["MagSpeed electromagnetic scroll + horizontal thumb wheel", "8000 DPI sensor tracks even on glass"],
+    "known_limitations": ["Heavy 141g body unsuitable for fast FPS gaming", "Right-handed ergonomic shape only"]
+  },
+  {
+    "sku_id": "ACC-505",
+    "name": "Logitech G304 Lightspeed",
+    "category": "Accessories",
+    "sub_category": "mouse",
+    "price": 2695,
+    "rating": 4.7,
+    "in_stock": true,
+    "use_cases": ["gaming", "students", "travel"],
+    "specs": {
+      "dpi": 12000,
+      "weight_g": 99,
+      "connectivity": ["Lightspeed 2.4GHz"],
+      "silent_clicks": false,
+      "thumb_wheel": false
+    },
+    "pros": ["1ms Lightspeed HERO sensor under ₹3,000", "250-hour battery life on a single AA battery"],
+    "known_limitations": ["No Bluetooth connectivity", "Loud mechanical click switches"]
+  },
+  {
+    "sku_id": "ACC-506",
+    "name": "Anker 7-in-1 USB-C Hub",
+    "category": "Accessories",
+    "sub_category": "hub",
+    "price": 3499,
+    "rating": 4.6,
+    "in_stock": true,
+    "use_cases": ["macbook_docking", "office", "travel", "coding"],
+    "specs": {
+      "hdmi": "4K 30Hz",
+      "pd_passthrough_w": 100,
+      "usb_a_ports": 2,
+      "sd_microsd": true,
+      "ethernet": false
+    },
+    "pros": ["100W PD pass-through + SD/microSD slots", "Compact aluminum shell runs cool"],
+    "known_limitations": ["HDMI maxes out at 4K 30Hz (60Hz at 1080p)", "No Gigabit Ethernet port"]
+  },
+  {
+    "sku_id": "ACC-507",
+    "name": "UGREEN 65W GaN 3-Port Charger",
+    "category": "Accessories",
+    "sub_category": "charger",
+    "price": 2799,
+    "rating": 4.6,
+    "in_stock": true,
+    "use_cases": ["travel", "laptop_charging", "phone", "gift"],
+    "specs": {
+      "wattage": 65,
+      "ports": ["2x USB-C", "1x USB-A"],
+      "gan": true,
+      "foldable_plug": false
+    },
+    "pros": ["Charges a thin-and-light laptop + phone simultaneously", "Compact GaN thermal efficiency"],
+    "known_limitations": ["Drops C1 to 45W when second port is plugged in", "USB-C cable not included"]
+  },
+  {
+    "sku_id": "ACC-508",
+    "name": "Logitech C920e HD Webcam",
+    "category": "Accessories",
+    "sub_category": "webcam",
+    "price": 5495,
+    "rating": 4.5,
+    "in_stock": true,
+    "use_cases": ["meetings", "streaming", "remote_work"],
+    "specs": {
+      "resolution": "1080p 30fps",
+      "fov_deg": 78,
+      "autofocus": true,
+      "privacy_shutter": true,
+      "dual_mic": true
+    },
+    "pros": ["Reliable glass lens autofocus with physical privacy shutter", "Plug-and-play across Windows, macOS, Linux"],
+    "known_limitations": ["Capped at 30fps", "Struggles in very dim rooms without desk light"]
+  },
+  {
+    "sku_id": "ACC-509",
+    "name": "Samsung T7 1TB Portable SSD",
+    "category": "Accessories",
+    "sub_category": "storage",
+    "price": 8799,
+    "rating": 4.8,
+    "in_stock": true,
+    "use_cases": ["video_editing", "backup", "travel", "coding"],
+    "specs": {
+      "capacity_gb": 1000,
+      "read_mbps": 1050,
+      "write_mbps": 1000,
+      "interface": "USB 3.2 Gen 2 Type-C",
+      "encryption": "AES 256-bit"
+    },
+    "pros": ["1050 MB/s NVMe transfer speeds in credit-card size", "Shock-resistant aluminum body with C-to-C & C-to-A cables"],
+    "known_limitations": ["Write speed drops after sustained 40GB+ file dumps", "Not IP-rated waterproof"]
+  },
+  {
+    "sku_id": "ACC-510",
+    "name": "Anker PowerCore 20K 30W",
+    "category": "Accessories",
+    "sub_category": "powerbank",
+    "price": 3999,
+    "rating": 4.5,
+    "in_stock": true,
+    "use_cases": ["travel", "commute", "students", "gift"],
+    "specs": {
+      "capacity_mah": 20000,
+      "max_output_w": 30,
+      "ports": ["1x USB-C", "1x USB-A"],
+      "flight_approved": true
+    },
+    "pros": ["30W USB-C PD fast charges phones and iPads", "Flight-safe 20,000mAh capacity"],
+    "known_limitations": ["Too low wattage for full-speed laptop charging", "Takes ~4.5 hours to recharge"]
+  },
+  {
+    "sku_id": "HOM-601",
+    "name": "Green Soul Jupiter Superb",
+    "category": "Home Office",
+    "sub_category": "chair",
+    "price": 8490,
+    "rating": 4.3,
+    "in_stock": true,
+    "use_cases": ["wfh", "coding", "students", "ergonomic"],
+    "specs": {
+      "backrest": "Breathable High-Back Mesh",
+      "lumbar_support": "Adjustable",
+      "armrests": "2D Adjustable",
+      "headrest": "Adjustable",
+      "max_weight_kg": 110,
+      "warranty_years": 3
+    },
+    "pros": ["Breathable mesh back with adjustable lumbar under ₹9,000", "3-year manufacturer warranty"],
+    "known_limitations": ["Armrests lack horizontal pivot (2D only)", "Seat foam softens after 18 months"]
+  },
+  {
+    "sku_id": "HOM-602",
+    "name": "Featherlite Liberate High Back",
+    "category": "Home Office",
+    "sub_category": "chair",
+    "price": 16490,
+    "rating": 4.7,
+    "in_stock": true,
+    "use_cases": ["wfh", "coding", "ergonomic", "long_hours"],
+    "specs": {
+      "backrest": "High-Tension Korean Mesh",
+      "lumbar_support": "Dynamic Self-Calibrating",
+      "armrests": "3D Adjustable",
+      "headrest": "Optional",
+      "max_weight_kg": 125,
+      "warranty_years": 3
+    },
+    "pros": ["Synchronized multi-lock tilt mechanism built for 8+ hour shifts", "Sturdy die-cast aluminum base"],
+    "known_limitations": ["Headrest costs extra on base trim", "Firm seat cushion initially"]
+  },
+  {
+    "sku_id": "HOM-603",
+    "name": "Jin Office Electric Standing Desk",
+    "category": "Home Office",
+    "sub_category": "desk",
+    "price": 22990,
+    "rating": 4.6,
+    "in_stock": true,
+    "use_cases": ["wfh", "coding", "ergonomic", "posture"],
+    "specs": {
+      "dimensions_cm": "120x60",
+      "motor": "Single Motor (72-120cm height)",
+      "memory_presets": 4,
+      "load_capacity_kg": 70,
+      "cable_tray": true
+    },
+    "pros": ["4 programmable height presets with quiet motor", "Includes engineered tabletop and cable tray"],
+    "known_limitations": ["70kg load limit not ideal for dual heavy PCs + 3 monitors", "Assembly takes 45–60 minutes"]
+  },
+  {
+    "sku_id": "HOM-604",
+    "name": "BenQ ScreenBar Halo",
+    "category": "Home Office",
+    "sub_category": "lamp",
+    "price": 12990,
+    "rating": 4.8,
+    "in_stock": true,
+    "use_cases": ["coding", "eye_care", "design", "late_night", "gift"],
+    "specs": {
+      "mount": "Monitor Top Clip",
+      "glare_free": true,
+      "backlight": "Rear bias ambient light",
+      "controller": "Wireless rotary puck",
+      "cri": 95
+    },
+    "pros": ["Zero screen glare asymmetric optics + rear bias lighting", "Wireless rotary puck controls color temp & brightness"],
+    "known_limitations": ["Expensive for a desk lamp", "Wireless puck uses AAA batteries"]
+  },
+  {
+    "sku_id": "HOM-605",
+    "name": "Qubo Desk Light Bar Pro",
+    "category": "Home Office",
+    "sub_category": "lamp",
+    "price": 2499,
+    "rating": 4.3,
+    "in_stock": true,
+    "use_cases": ["students", "coding", "eye_care", "budget_desk"],
+    "specs": {
+      "mount": "Monitor Top Clip",
+      "glare_free": true,
+      "backlight": "None",
+      "controller": "Touch bar on body",
+      "cri": 90
+    },
+    "pros": ["Stepless dimming & 3 color temperatures under ₹2,500", "USB powered straight from monitor or laptop"],
+    "known_limitations": ["No rear bias ambient LED", "Doesn't fit steeply curved monitors well"]
+  },
+  {
+    "sku_id": "HOM-606",
+    "name": "AmazonBasics Gas Spring Monitor Arm",
+    "category": "Home Office",
+    "sub_category": "monitor_arm",
+    "price": 3299,
+    "rating": 4.5,
+    "in_stock": true,
+    "use_cases": ["wfh", "coding", "ergonomic", "desk_setup"],
+    "specs": {
+      "supported_size": "13 to 32 inches",
+      "max_weight_kg": 9,
+      "vesa": ["75x75", "100x100"],
+      "clamp_grommet": true
+    },
+    "pros": ["Smooth gas-spring height & rotation adjustments", "Frees up desk space underneath monitor"],
+    "known_limitations": ["Struggles with ultrawides heavier than 9 kg", "Cable management channel is tight"]
+  },
+  {
+    "sku_id": "HOM-607",
+    "name": "Portronics My Buddy K2 Laptop Stand",
+    "category": "Home Office",
+    "sub_category": "stand",
+    "price": 1199,
+    "rating": 4.4,
+    "in_stock": true,
+    "use_cases": ["wfh", "travel", "students", "ergonomic", "gift"],
+    "specs": {
+      "material": "Anodized Aluminum",
+      "foldable": true,
+      "height_levels": 7,
+      "max_laptop_inch": 16
+    },
+    "pros": ["Pocketable folding aluminum stand improves neck posture", "Open frame improves laptop airflow"],
+    "known_limitations": ["Requires external keyboard/mouse for comfortable typing", "Slightly wobbly with 2.4kg+ gaming laptops"]
+  },
+  {
+    "sku_id": "HOM-608",
+    "name": "ErgoYou Mesh Footrest",
+    "category": "Home Office",
+    "sub_category": "ergonomic",
+    "price": 1699,
+    "rating": 4.2,
+    "in_stock": true,
+    "use_cases": ["wfh", "ergonomic", "posture"],
+    "specs": {
+      "tilt_angle_deg": "0 to 20",
+      "surface": "Textured massage rollers",
+      "non_slip": true
+    },
+    "pros": ["Relieves lower-back pressure during long desk sessions", "Free-tilting rocking platform keeps circulation active"],
+    "known_limitations": ["Plastic frame feels light on slick tile floors", "No height lock mechanism"]
+  }
+]
