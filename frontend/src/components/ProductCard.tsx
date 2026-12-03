@@ -31,41 +31,41 @@ export function ProductCard({ item, catalogData, budgetMax, index }: ProductCard
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25, delay: index * 0.06 }}
-      className="group flex flex-col justify-between rounded-2xl border border-borderSubtle bg-panel/90 p-4 shadow-lg transition hover:border-indigo-500/40"
+      className="group flex flex-col justify-between rounded-2xl border border-borderWarm bg-ivoryCard p-4 shadow-sm transition hover:border-burgundy/50 hover:shadow-md"
     >
       <div>
         {/* Top Metadata Row */}
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-indigo-300">
+            <span className="rounded-md bg-ink px-2 py-0.5 font-mono text-[11px] font-semibold text-ivory">
               {item.sku_id}
             </span>
             {catalogData ? (
-              <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
-                <ShieldCheck className="h-3 w-3" />
+              <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
+                <ShieldCheck className="h-3 w-3 text-emerald-700" />
                 Verified SKU
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-md border border-rose-500/30 bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-medium text-rose-300">
+              <span className="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[10px] font-semibold text-rose-800">
                 Unverified SKU
               </span>
             )}
             {catalogData?.rating && (
-              <span className="inline-flex items-center gap-0.5 text-xs text-amber-300">
-                <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+              <span className="inline-flex items-center gap-0.5 text-xs font-medium text-ink">
+                <Star className="h-3 w-3 fill-burgundy text-burgundy" />
                 {catalogData.rating}
               </span>
             )}
           </div>
 
           <div className="text-right">
-            <div className="font-mono text-base font-bold text-white">
+            <div className="font-mono text-base font-bold text-burgundy">
               ₹{item.price.toLocaleString("en-IN")}
             </div>
             {budgetDiff !== null && (
               <div
-                className={`font-mono text-[10px] ${
-                  budgetDiff >= 0 ? "text-emerald-400" : "text-rose-400"
+                className={`font-mono text-[10px] font-medium ${
+                  budgetDiff >= 0 ? "text-emerald-700" : "text-rose-700"
                 }`}
               >
                 {budgetDiff >= 0
@@ -74,7 +74,7 @@ export function ProductCard({ item, catalogData, budgetMax, index }: ProductCard
               </div>
             )}
             {priceMismatch && catalogData && (
-              <div className="font-mono text-[10px] text-rose-400">
+              <div className="font-mono text-[10px] text-rose-700">
                 Catalog: ₹{catalogData.price.toLocaleString("en-IN")}
               </div>
             )}
@@ -82,33 +82,33 @@ export function ProductCard({ item, catalogData, budgetMax, index }: ProductCard
         </div>
 
         {/* Product Title & Match Reason */}
-        <h3 className="text-sm font-semibold text-white">{item.name}</h3>
-        <p className="mt-1 text-xs leading-relaxed text-slate-300">{item.match_reason}</p>
+        <h3 className="font-serif text-base font-bold text-ink">{item.name}</h3>
+        <p className="mt-1 text-xs leading-relaxed text-ink/75">{item.match_reason}</p>
 
-        {/* Green Pros */}
+        {/* Pros */}
         {item.pros.length > 0 && (
           <div className="mt-3 space-y-1.5">
             {item.pros.map((pro, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-1.5 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] text-emerald-200"
+                className="flex items-start gap-1.5 rounded-lg border border-emerald-200/80 bg-emerald-50/70 px-2.5 py-1.5 text-[11px] font-medium text-emerald-900"
               >
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" />
                 <span>{pro}</span>
               </div>
             ))}
           </div>
         )}
 
-        {/* Amber Cons */}
+        {/* Cons */}
         {item.cons.length > 0 && (
           <div className="mt-2 space-y-1.5">
             {item.cons.map((con, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-1.5 rounded-lg border border-amber-500/20 bg-amber-500/10 px-2.5 py-1.5 text-[11px] text-amber-200"
+                className="flex items-start gap-1.5 rounded-lg border border-amber-200/90 bg-amber-50/80 px-2.5 py-1.5 text-[11px] font-medium text-amber-900"
               >
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
                 <span>{con}</span>
               </div>
             ))}
@@ -118,11 +118,11 @@ export function ProductCard({ item, catalogData, budgetMax, index }: ProductCard
 
       {/* Verified Catalog Specs Toggle */}
       {catalogData?.specs && (
-        <div className="mt-3 border-t border-borderSubtle pt-2.5">
+        <div className="mt-3 border-t border-borderWarm pt-2.5">
           <button
             type="button"
             onClick={() => setShowSpecs((s) => !s)}
-            className="flex w-full items-center justify-between text-[11px] font-medium text-slate-400 hover:text-slate-200"
+            className="flex w-full items-center justify-between text-[11px] font-semibold text-ink/70 hover:text-burgundy"
           >
             <span>Verified Catalog Specs</span>
             {showSpecs ? (
@@ -136,12 +136,12 @@ export function ProductCard({ item, catalogData, budgetMax, index }: ProductCard
               {Object.entries(catalogData.specs).map(([k, v]) => (
                 <div
                   key={k}
-                  className="rounded-md border border-borderSubtle bg-obsidian/70 px-2 py-1"
+                  className="rounded-md border border-borderWarm bg-ivory px-2 py-1"
                 >
-                  <div className="font-mono text-[9px] uppercase tracking-wider text-slate-500">
+                  <div className="font-mono text-[9px] uppercase tracking-wider text-ink/50">
                     {k.replace(/_/g, " ")}
                   </div>
-                  <div className="truncate font-mono text-[11px] text-slate-200">
+                  <div className="truncate font-mono text-[11px] font-medium text-ink">
                     {Array.isArray(v) ? v.join(", ") : String(v)}
                   </div>
                 </div>

@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -24,9 +29,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} min-h-screen bg-obsidian font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200`}
+        className={`${inter.variable} ${playfair.variable} ${jetbrainsMono.variable} min-h-screen bg-ivory font-sans text-ink antialiased selection:bg-burgundy/15 selection:text-burgundyDark`}
       >
         {children}
       </body>

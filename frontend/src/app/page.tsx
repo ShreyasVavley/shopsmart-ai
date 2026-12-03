@@ -111,18 +111,6 @@ export default function HomePage() {
     setBenchmarkOpen(true);
   };
 
-  const refreshDebugHistory = async () => {
-    try {
-      const res = await fetch("/api/debug");
-      if (res.ok) {
-        const data = await res.json();
-        setTelemetryHistory(data.history || []);
-      }
-    } catch {
-      // ignore
-    }
-  };
-
   const sendMessage = async (textOverride?: string) => {
     const query = (textOverride ?? input).trim();
     if (!query || loading) return;
@@ -207,7 +195,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-obsidian text-slate-100">
+    <div className="flex min-h-screen flex-col bg-ivory text-ink">
       <HeaderBar
         persona={persona}
         setPersona={setPersona}
@@ -235,38 +223,38 @@ export default function HomePage() {
             className="my-auto py-8"
           >
             <div className="mx-auto max-w-2xl text-center">
-              <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300">
+              <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-burgundy/30 bg-burgundy/10 px-3.5 py-1 text-xs font-semibold text-burgundy">
                 <Sparkles className="h-3.5 w-3.5" />
                 Active Strategy: {variant} · Persona: {persona.replace("_", " ")}
               </div>
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Ask for any tech, audio, or home office gear.
+              <h2 className="font-serif text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                Curated tech discovery, grounded in truth.
               </h2>
-              <p className="mt-2.5 text-sm text-slate-400">
-                ShopSmart grounds every recommendation in a verified 40-SKU catalog, gates
+              <p className="mt-3 text-sm leading-relaxed text-ink/70">
+                ShopSmart anchors every recommendation in a verified 40-SKU catalog, gates
                 ambiguous queries, enforces hard budget limits, and surfaces live prompt telemetry.
-                Toggle <span className="font-mono text-cyan-300">V1–V4</span> above to compare
-                ablation variants live.
+                Toggle <span className="font-mono font-semibold text-burgundy">V1–V4</span> above to
+                compare ablation variants live.
               </p>
             </div>
 
-            <div className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
+            <div className="mx-auto mt-8 grid max-w-3xl gap-3.5 sm:grid-cols-2">
               {SAMPLE_PROMPTS.map((item) => (
                 <button
                   key={item.label}
                   type="button"
                   onClick={() => sendMessage(item.prompt)}
-                  className="group flex flex-col justify-between rounded-2xl border border-borderSubtle bg-surface/80 p-4 text-left transition hover:border-indigo-500/50 hover:bg-panel"
+                  className="group flex flex-col justify-between rounded-2xl border border-borderWarm bg-ivoryCard p-4 text-left shadow-sm transition hover:border-burgundy/60 hover:shadow-md"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-white group-hover:text-indigo-300">
+                    <span className="font-serif text-sm font-bold text-ink group-hover:text-burgundy">
                       {item.label}
                     </span>
-                    <span className="rounded-md border border-borderSubtle bg-obsidian px-2 py-0.5 font-mono text-[10px] text-cyan-300">
+                    <span className="rounded-md bg-ink px-2 py-0.5 font-mono text-[10px] font-medium text-ivory">
                       {item.badge}
                     </span>
                   </div>
-                  <p className="mt-2 line-clamp-2 text-xs text-slate-400">
+                  <p className="mt-2 line-clamp-2 text-xs text-ink/65">
                     &ldquo;{item.prompt}&rdquo;
                   </p>
                 </button>
@@ -279,9 +267,9 @@ export default function HomePage() {
               if (msg.role === "user") {
                 return (
                   <div key={msg.id} className="flex justify-end">
-                    <div className="flex max-w-2xl items-start gap-3 rounded-2xl border border-indigo-500/30 bg-indigo-600/20 px-4 py-3 text-sm text-white">
+                    <div className="flex max-w-2xl items-start gap-3 rounded-2xl border border-burgundy/30 bg-ink px-4 py-3 text-sm text-ivory shadow-sm">
                       <span className="mt-0.5">{msg.content}</span>
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-500/30 text-indigo-200">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-burgundy text-ivory">
                         <User className="h-3.5 w-3.5" />
                       </div>
                     </div>
@@ -293,12 +281,12 @@ export default function HomePage() {
                 return (
                   <div
                     key={msg.id}
-                    className="flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-200"
+                    className="flex items-start gap-3 rounded-2xl border border-rose-300 bg-rose-50 p-4 text-xs text-rose-900"
                   >
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-700" />
                     <div>
                       <div className="font-semibold">Backend Connection Error</div>
-                      <p className="mt-1 text-rose-300">{msg.error}</p>
+                      <p className="mt-1 text-rose-800">{msg.error}</p>
                     </div>
                   </div>
                 );
@@ -315,30 +303,30 @@ export default function HomePage() {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-start gap-3"
                 >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-borderSubtle bg-panel text-cyan-300">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-burgundy text-ivory shadow-sm">
                     <Bot className="h-4 w-4" />
                   </div>
 
                   <div className="min-w-0 flex-1 space-y-3">
                     {/* Telemetry Mini-Bar */}
                     <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                      <span className="rounded-md border border-borderSubtle bg-surface px-2 py-0.5 font-mono text-cyan-300">
+                      <span className="rounded-md bg-ink px-2 py-0.5 font-mono font-semibold text-ivory">
                         {telem.variant}
                       </span>
-                      <span className="rounded-md border border-borderSubtle bg-surface px-2 py-0.5 font-mono text-slate-300">
+                      <span className="rounded-md border border-borderWarm bg-ivoryCard px-2 py-0.5 font-mono text-ink/75">
                         {telem.latency_ms.toFixed(0)} ms · {telem.prompt_tokens} prompt tok
                       </span>
                       {resp.schema_valid ? (
-                        <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-emerald-300">
+                        <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono font-medium text-emerald-800">
                           <CheckCircle2 className="h-3 w-3" /> JSON Valid
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-amber-300">
+                        <span className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-mono font-medium text-amber-900">
                           <AlertCircle className="h-3 w-3" /> Unstructured Output
                         </span>
                       )}
                       {telem.hallucinated_skus.length > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-md border border-rose-500/30 bg-rose-500/15 px-2 py-0.5 font-mono text-rose-300">
+                        <span className="inline-flex items-center gap-1 rounded-md border border-rose-300 bg-rose-50 px-2 py-0.5 font-mono font-medium text-rose-800">
                           <ShieldAlert className="h-3 w-3" /> Hallucination Detected (
                           {telem.hallucinated_skus.length})
                         </span>
@@ -349,7 +337,7 @@ export default function HomePage() {
                           setActiveTelemetry(telem);
                           setInspectorOpen(true);
                         }}
-                        className="ml-auto inline-flex items-center gap-1 font-mono text-[11px] text-indigo-300 hover:text-indigo-200"
+                        className="ml-auto inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-burgundy hover:text-burgundyDark"
                       >
                         <Terminal className="h-3 w-3" /> Inspect Prompt
                       </button>
@@ -357,40 +345,40 @@ export default function HomePage() {
 
                     {/* Structured V4 / JSON Card View OR Unstructured V1-V3 View */}
                     {structured ? (
-                      <div className="space-y-3 rounded-2xl border border-borderSubtle bg-surface/90 p-4">
+                      <div className="space-y-3 rounded-2xl border border-borderWarm bg-ivoryCard p-4 shadow-sm">
                         {/* Parsed Constraints Chips */}
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span
                             className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                               structured.action === "recommend"
-                                ? "bg-emerald-500/15 text-emerald-300"
+                                ? "bg-emerald-100 text-emerald-900"
                                 : structured.action === "clarify"
-                                ? "bg-cyan-500/15 text-cyan-300"
-                                : "bg-amber-500/15 text-amber-300"
+                                ? "bg-burgundy/15 text-burgundyDark"
+                                : "bg-amber-100 text-amber-900"
                             }`}
                           >
                             action: {structured.action}
                           </span>
                           {structured.parsed_constraints.budget_max !== null && (
-                            <span className="rounded-md border border-borderSubtle bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                            <span className="rounded-md border border-borderWarm bg-ivory px-2 py-0.5 font-mono text-[10px] font-medium text-ink/80">
                               budget_max: ₹
                               {structured.parsed_constraints.budget_max.toLocaleString("en-IN")}
                             </span>
                           )}
                           {structured.parsed_constraints.category && (
-                            <span className="rounded-md border border-borderSubtle bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                            <span className="rounded-md border border-borderWarm bg-ivory px-2 py-0.5 font-mono text-[10px] font-medium text-ink/80">
                               category: {structured.parsed_constraints.category}
                             </span>
                           )}
                           {structured.parsed_constraints.use_case && (
-                            <span className="rounded-md border border-borderSubtle bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                            <span className="rounded-md border border-borderWarm bg-ivory px-2 py-0.5 font-mono text-[10px] font-medium text-ink/80">
                               use_case: {structured.parsed_constraints.use_case}
                             </span>
                           )}
                           {structured.parsed_constraints.must_haves.map((mh) => (
                             <span
                               key={mh}
-                              className="rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] text-indigo-300"
+                              className="rounded-md border border-burgundy/25 bg-burgundy/10 px-2 py-0.5 font-mono text-[10px] font-medium text-burgundyDark"
                             >
                               must: {mh}
                             </span>
@@ -398,17 +386,17 @@ export default function HomePage() {
                         </div>
 
                         {/* Summary */}
-                        <p className="text-sm leading-relaxed text-slate-200">{structured.summary}</p>
+                        <p className="text-sm leading-relaxed text-ink">{structured.summary}</p>
 
                         {/* Clarifying Questions + Interactive Chips */}
                         {structured.action === "clarify" &&
                           structured.clarifying_questions.length > 0 && (
-                            <div className="space-y-2.5 rounded-xl border border-cyan-500/25 bg-cyan-500/5 p-3.5">
-                              <div className="flex items-center gap-1.5 text-xs font-semibold text-cyan-300">
+                            <div className="space-y-2.5 rounded-xl border border-burgundy/25 bg-burgundy/5 p-3.5">
+                              <div className="flex items-center gap-1.5 text-xs font-semibold text-burgundy">
                                 <HelpCircle className="h-3.5 w-3.5" />
                                 Clarifying Questions (Ambiguity Gatekeeper)
                               </div>
-                              <ul className="space-y-1 text-xs text-slate-200">
+                              <ul className="space-y-1 text-xs text-ink">
                                 {structured.clarifying_questions.map((q, idx) => (
                                   <li key={idx}>• {q}</li>
                                 ))}
@@ -419,7 +407,7 @@ export default function HomePage() {
                                     key={chip}
                                     type="button"
                                     onClick={() => sendMessage(chip)}
-                                    className="rounded-full border border-cyan-500/30 bg-obsidian px-3 py-1 text-[11px] font-medium text-cyan-200 transition hover:border-cyan-400 hover:bg-cyan-500/15"
+                                    className="rounded-full border border-burgundy/35 bg-ivoryCard px-3 py-1 text-[11px] font-semibold text-burgundy transition hover:bg-burgundy hover:text-ivory"
                                   >
                                     {chip}
                                   </button>
@@ -444,12 +432,12 @@ export default function HomePage() {
                         )}
                       </div>
                     ) : (
-                      <div className="rounded-2xl border border-amber-500/25 bg-surface/90 p-4">
-                        <div className="mb-2 text-[11px] font-medium text-amber-300">
+                      <div className="rounded-2xl border border-amber-300 bg-ivoryCard p-4 shadow-sm">
+                        <div className="mb-2 text-[11px] font-semibold text-amber-900">
                           Raw Prose / Semi-Structured Response ({telem.variant} without strict JSON
                           schema)
                         </div>
-                        <div className="whitespace-pre-wrap text-sm leading-relaxed text-slate-200">
+                        <div className="whitespace-pre-wrap text-sm leading-relaxed text-ink">
                           {resp.raw_text}
                         </div>
                       </div>
@@ -460,11 +448,11 @@ export default function HomePage() {
             })}
 
             {loading && (
-              <div className="flex items-center gap-3 text-xs text-slate-400">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-borderSubtle bg-panel text-cyan-300">
+              <div className="flex items-center gap-3 text-xs text-ink/70">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-burgundy text-ivory">
                   <Bot className="h-4 w-4 animate-pulse" />
                 </div>
-                <div className="rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 font-mono">
+                <div className="rounded-xl border border-borderWarm bg-ivoryCard px-4 py-2.5 font-mono">
                   Running {variant} constraint filtering &amp; schema validation...
                 </div>
               </div>
@@ -475,7 +463,7 @@ export default function HomePage() {
       </main>
 
       {/* Bottom Sticky Chat Input */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-borderSubtle bg-obsidian/90 backdrop-blur-xl">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-borderWarm bg-ivory/95 backdrop-blur-xl">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -488,12 +476,12 @@ export default function HomePage() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Describe what you're shopping for, your budget (₹), and key requirements..."
-            className="flex-1 rounded-xl border border-borderSubtle bg-surface px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+            className="flex-1 rounded-xl border border-borderWarm bg-ivoryCard px-4 py-3 text-sm text-ink placeholder-ink/40 shadow-sm focus:border-burgundy focus:outline-none"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-xl bg-burgundy px-4 py-3 text-sm font-semibold text-ivory shadow-md shadow-burgundy/20 transition hover:bg-burgundyDark disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Send className="h-4 w-4" />
             <span className="hidden sm:inline">Send</span>
