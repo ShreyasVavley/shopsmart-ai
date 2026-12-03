@@ -164,19 +164,16 @@ def count_tokens(text: str) -> int:
 def format_catalog_xml(catalog_items: List[Dict[str, Any]]) -> str:
     lines: List[str] = []
     for item in catalog_items:
-        specs_str = json.dumps(item.get("specs", {}), ensure_ascii=False)
-        uses_str = ", ".join(item.get("use_cases", []))
+        specs_str = ";".join(f"{k}={v}" for k, v in item.get("specs", {}).items())
+        uses_str = ",".join(item.get("use_cases", []))
         pros_str = " | ".join(item.get("pros", []))
         cons_str = " | ".join(item.get("known_limitations", []))
         lines.append(
             f'<item sku_id="{item["sku_id"]}" name="{item["name"]}" '
-            f'category="{item["category"]}" sub_category="{item["sub_category"]}" '
-            f'price="{item["price"]}" rating="{item["rating"]}" in_stock="{str(item.get("in_stock", True)).lower()}">\n'
-            f"  <use_cases>{uses_str}</use_cases>\n"
-            f"  <specs>{specs_str}</specs>\n"
-            f"  <pros>{pros_str}</pros>\n"
-            f"  <limitations>{cons_str}</limitations>\n"
-            f"</item>"
+            f'cat="{item["category"]}/{item["sub_category"]}" '
+            f'price="{item["price"]}" rating="{item["rating"]}" '
+            f'uses="{uses_str}" specs="{specs_str}" '
+            f'pros="{pros_str}" cons="{cons_str}" />'
         )
     return "\n".join(lines)
 

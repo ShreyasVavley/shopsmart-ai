@@ -119,7 +119,13 @@ async def chat(req: ChatRequest) -> ChatResponse:
         ) from exc
     except httpx.HTTPStatusError as exc:
         code = exc.response.status_code
-        hint = " (check billing credits or rate limit)" if code == 429 else ""
+        hint = (
+            " (check billing credits or rate limit)"
+            if code == 429
+            else " (prompt too large for provider limit — try resetting chat or switching to Gemini)"
+            if code == 413
+            else ""
+        )
         raise HTTPException(
             status_code=502,
             detail=f"Provider '{req.provider}' returned HTTP {code}{hint}.",
