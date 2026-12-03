@@ -59,7 +59,7 @@ const QUICK_CLARIFY_SUGGESTIONS: Record<string, string[]> = {
 export default function HomePage() {
   const [persona, setPersona] = useState<PersonaType>("tech_analyst");
   const [variant, setVariant] = useState<VariantType>("V4");
-  const [provider, setProvider] = useState<ProviderType>("simulator");
+  const [provider, setProvider] = useState<ProviderType>("groq");
   const [model, setModel] = useState("");
   const [apiKey, setApiKey] = useState("");
 

@@ -462,7 +462,7 @@ async def generate_completion(
                 resolved_model = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
             else:
                 url = "https://api.groq.com/openai/v1/chat/completions"
-                resolved_model = model or os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
+                resolved_model = model or os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
             body = {
                 "model": resolved_model,
@@ -485,7 +485,7 @@ async def generate_completion(
             key = api_key or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
             if not key:
                 raise ValueError("Missing GEMINI_API_KEY for provider 'gemini'.")
-            resolved_model = model or os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
+            resolved_model = model or os.getenv("GEMINI_MODEL", "gemini-3-flash-preview")
             url = (
                 f"https://generativelanguage.googleapis.com/v1beta/models/"
                 f"{resolved_model}:generateContent?key={key}"

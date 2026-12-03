@@ -197,8 +197,8 @@ export function HeaderBar({
                       : provider === "openai"
                       ? "gpt-4o-mini"
                       : provider === "gemini"
-                      ? "gemini-2.0-flash"
-                      : "llama-3.1-8b-instant"
+                      ? "gemini-3-flash-preview"
+                      : "openai/gpt-oss-20b"
                   }
                   className="mb-2.5 w-full rounded-lg border border-borderWarm bg-ivory px-2.5 py-1.5 font-mono text-xs text-ink focus:border-burgundy focus:outline-none"
                 />
