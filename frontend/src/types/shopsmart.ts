@@ -90,3 +90,8 @@ export interface BenchmarkSummaryRow {
   avg_prompt_tokens: string;
   provider: string;
 }
+
+export interface CartItem {
+  item: CatalogItem;
+  quantity: number;
+}
