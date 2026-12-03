@@ -35,10 +35,10 @@ export function AblationModal({ open, onClose, rows, available }: AblationModalP
                 <BarChart3 className="h-4 w-4 text-burgundyLight" />
                 <div>
                   <h2 className="font-serif text-sm font-bold text-ivory">
-                    Empirical Ablation Benchmark (V1–V4)
+                    Benchmark Results (V1–V4)
                   </h2>
                   <p className="text-[11px] text-ivory/65">
-                    50 categorized test queries exported from eval/benchmark.py
+                    50 test queries from eval/benchmark.py
                   </p>
                 </div>
               </div>
@@ -132,16 +132,16 @@ export function AblationModal({ open, onClose, rows, available }: AblationModalP
 
               <div className="mt-4 grid gap-2 text-[11px] text-ink/75 sm:grid-cols-3">
                 <div className="rounded-lg border border-borderWarm bg-ivoryCard p-2.5">
-                  <span className="font-semibold text-burgundy">PRD Target Safety:</span>{" "}
-                  Hallucination &lt; 2.0% &amp; Adherence &gt; 95.0%
+                  <span className="font-semibold text-burgundy">Accuracy target:</span>{" "}
+                  Fake SKUs &lt; 2.0% &amp; Budget fit &gt; 95.0%
                 </div>
                 <div className="rounded-lg border border-borderWarm bg-ivoryCard p-2.5">
-                  <span className="font-semibold text-burgundy">PRD Structural Target:</span>{" "}
-                  100% Deterministic Pydantic Parse
+                  <span className="font-semibold text-burgundy">Format target:</span>{" "}
+                  100% strict JSON parsing
                 </div>
                 <div className="rounded-lg border border-borderWarm bg-ivoryCard p-2.5">
-                  <span className="font-semibold text-burgundy">PRD UX Target:</span>{" "}
-                  Clarification &gt; 90% (&le; 2 questions)
+                  <span className="font-semibold text-burgundy">Follow-up target:</span>{" "}
+                  Asks &le; 2 questions when unclear
                 </div>
               </div>
             </div>

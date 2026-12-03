@@ -18,9 +18,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ShopSmart AI — Catalog-Grounded Shopping Assistant & Prompt Lab",
+  title: "ShopSmart — Product Finder & Prompt Test Bench",
   description:
-    "Catalog-grounded, schema-constrained conversational e-commerce assistant with live V1–V4 prompt ablation telemetry.",
+    "Catalog-backed shopping assistant with structured recommendations and V1–V4 prompt comparison.",
 };
 
 export default function RootLayout({

@@ -62,10 +62,10 @@ export function PromptInspectorDrawer({
               </div>
               <div>
                 <h2 className="font-serif text-sm font-bold text-ivory">
-                  Prompt Inspector Drawer
+                  Request Debug Panel
                 </h2>
                 <p className="font-mono text-[11px] text-ivory/60">
-                  Live /api/debug telemetry &amp; XML grounding trace
+                  System prompt, tokens, latency &amp; raw response
                 </p>
               </div>
             </div>
@@ -83,10 +83,10 @@ export function PromptInspectorDrawer({
             {!telemetry ? (
               <div className="rounded-2xl border border-dashed border-white/15 bg-charcoal/70 p-8 text-center">
                 <Activity className="mx-auto mb-2 h-6 w-6 text-burgundyLight" />
-                <p className="text-sm font-medium text-ivory">No request telemetry yet</p>
+                <p className="text-sm font-medium text-ivory">No requests logged yet</p>
                 <p className="mt-1 text-xs text-ivory/60">
-                  Send a message in the chat to inspect the assembled System Prompt, catalog token
-                  budget, latency, and Pydantic validation status.
+                  Send a message to inspect the prompt sent to the model, token counts, response
+                  time, and JSON check.
                 </p>
               </div>
             ) : (
@@ -163,10 +163,10 @@ export function PromptInspectorDrawer({
                   </div>
                 </div>
 
-                {/* Safety & Grounding Audit */}
+                {/* Safety & Catalog Check */}
                 <div className="space-y-2 rounded-xl border border-white/10 bg-charcoal p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-medium text-ivory">Grounding &amp; Guardrail Audit</span>
+                    <span className="font-medium text-ivory">Catalog &amp; Budget Check</span>
                     <span className="font-mono text-[11px] text-ivory/50">
                       {telemetry.provider} ({telemetry.model})
                     </span>

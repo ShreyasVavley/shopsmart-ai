@@ -43,11 +43,11 @@ export function ProductCard({ item, catalogData, budgetMax, index }: ProductCard
             {catalogData ? (
               <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
                 <ShieldCheck className="h-3 w-3 text-emerald-700" />
-                Verified SKU
+                In Catalog
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[10px] font-semibold text-rose-800">
-                Unverified SKU
+                Not in Catalog
               </span>
             )}
             {catalogData?.rating && (
@@ -124,7 +124,7 @@ export function ProductCard({ item, catalogData, budgetMax, index }: ProductCard
             onClick={() => setShowSpecs((s) => !s)}
             className="flex w-full items-center justify-between text-[11px] font-semibold text-ink/70 hover:text-burgundy"
           >
-            <span>Verified Catalog Specs</span>
+            <span>Specifications</span>
             {showSpecs ? (
               <ChevronUp className="h-3.5 w-3.5" />
             ) : (

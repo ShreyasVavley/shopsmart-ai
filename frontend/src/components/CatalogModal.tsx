@@ -55,7 +55,7 @@ export function CatalogModal({ open, onClose, items }: CatalogModalProps) {
               <div className="flex items-center gap-2.5">
                 <Database className="h-4 w-4 text-burgundyLight" />
                 <h2 className="font-serif text-sm font-bold text-ivory">
-                  Grounding Catalog ({items.length} Verified SKUs)
+                  Product Catalog ({items.length} items)
                 </h2>
               </div>
               <button

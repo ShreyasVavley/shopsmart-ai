@@ -9,8 +9,8 @@ import {
   Gift,
   PanelRightOpen,
   RotateCcw,
+  ShoppingBag,
   SlidersHorizontal,
-  Sparkles,
   Tag,
 } from "lucide-react";
 import { PersonaType, ProviderType, VariantType } from "@/types/shopsmart";
@@ -38,10 +38,10 @@ const PERSONAS: { id: PersonaType; label: string; icon: React.ReactNode }[] = [
 ];
 
 const VARIANTS: { id: VariantType; label: string; desc: string }[] = [
-  { id: "V1", label: "V1", desc: "Zero-Shot Baseline" },
-  { id: "V2", label: "V2", desc: "Few-Shot + CoT" },
-  { id: "V3", label: "V3", desc: "Catalog RAG" },
-  { id: "V4", label: "V4", desc: "Full ShopSmart" },
+  { id: "V1", label: "V1", desc: "Plain Zero-Shot" },
+  { id: "V2", label: "V2", desc: "Few-Shot + Steps" },
+  { id: "V3", label: "V3", desc: "With Catalog" },
+  { id: "V4", label: "V4", desc: "Catalog + JSON + Rules" },
 ];
 
 export function HeaderBar({
@@ -67,7 +67,7 @@ export function HeaderBar({
         {/* Brand */}
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-burgundy text-ivory shadow-lg shadow-burgundy/30 ring-1 ring-burgundyLight/40">
-            <Sparkles className="h-4.5 w-4.5" />
+            <ShoppingBag className="h-4.5 w-4.5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -75,11 +75,11 @@ export function HeaderBar({
                 ShopSmart
               </h1>
               <span className="rounded-full border border-burgundyLight/50 bg-burgundy/25 px-2 py-0.5 font-mono text-[10px] font-medium text-ivory/90">
-                CATALOG-GROUNDED AI
+                40-SKU CATALOG
               </span>
             </div>
             <p className="hidden text-xs text-ivory/65 sm:block">
-              Schema-Constrained Discovery &amp; V1–V4 Prompt Ablation Lab
+              Product finder &amp; V1–V4 prompt comparison
             </p>
           </div>
         </div>
@@ -145,23 +145,23 @@ export function HeaderBar({
             <select
               value={provider}
               onChange={(e) => setProvider(e.target.value as ProviderType)}
-              aria-label="LLM Provider"
+              aria-label="Model Provider"
               className="bg-transparent font-mono text-xs text-ivory focus:outline-none"
             >
-              <option value="simulator" className="bg-ink text-ivory">
-                sim: research-v1
+              <option value="groq" className="bg-ink text-ivory">
+                Groq
               </option>
               <option value="gemini" className="bg-ink text-ivory">
-                gemini (API)
+                Gemini
               </option>
               <option value="openai" className="bg-ink text-ivory">
-                openai (API)
+                OpenAI
               </option>
-              <option value="groq" className="bg-ink text-ivory">
-                groq (API)
+              <option value="simulator" className="bg-ink text-ivory">
+                Local Simulator
               </option>
               <option value="ollama" className="bg-ink text-ivory">
-                ollama: local
+                Ollama (local)
               </option>
             </select>
             {provider !== "simulator" && (
@@ -227,7 +227,7 @@ export function HeaderBar({
             className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-charcoal px-2.5 py-1.5 text-xs font-medium text-ivory/85 transition hover:border-burgundyLight/60 hover:text-ivory"
           >
             <BarChart3 className="h-3.5 w-3.5 text-ivory/75" />
-            <span className="hidden lg:inline">Ablation</span>
+            <span className="hidden lg:inline">Benchmarks</span>
           </button>
 
           <button
@@ -249,7 +249,7 @@ export function HeaderBar({
             }`}
           >
             <PanelRightOpen className="h-3.5 w-3.5" />
-            <span>Prompt Inspector</span>
+            <span>Debug</span>
           </button>
         </div>
       </div>
