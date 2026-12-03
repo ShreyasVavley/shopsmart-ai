@@ -22,6 +22,7 @@ interface HeaderBarProps {
   setVariant: (v: VariantType) => void;
   provider: ProviderType;
   setProvider: (pr: ProviderType) => void;
+  availableProviders?: string[];
   model: string;
   setModel: (m: string) => void;
   inspectorOpen: boolean;
@@ -51,6 +52,7 @@ export function HeaderBar({
   setVariant,
   provider,
   setProvider,
+  availableProviders,
   model,
   setModel,
   inspectorOpen,
@@ -160,9 +162,11 @@ export function HeaderBar({
               <option value="simulator" className="bg-ink text-ivory">
                 Local Simulator
               </option>
-              <option value="ollama" className="bg-ink text-ivory">
-                Ollama (local)
-              </option>
+              {(!availableProviders || availableProviders.includes("ollama")) && (
+                <option value="ollama" className="bg-ink text-ivory">
+                  Ollama (local)
+                </option>
+              )}
             </select>
             {provider !== "simulator" && (
               <button

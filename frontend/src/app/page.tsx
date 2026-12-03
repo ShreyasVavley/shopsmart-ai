@@ -62,6 +62,12 @@ export default function HomePage() {
   const [persona, setPersona] = useState<PersonaType>("tech_analyst");
   const [variant, setVariant] = useState<VariantType>("V4");
   const [provider, setProvider] = useState<ProviderType>("groq");
+  const [availableProviders, setAvailableProviders] = useState<string[]>([
+    "groq",
+    "gemini",
+    "openai",
+    "simulator",
+  ]);
   const [model, setModel] = useState("");
 
   const [messages, setMessages] = useState<UIMessage[]>([]);
@@ -80,6 +86,17 @@ export default function HomePage() {
   const [benchmarkAvailable, setBenchmarkAvailable] = useState(false);
 
   const endRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    fetch("/api/debug")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.available_providers?.length) {
+          setAvailableProviders(data.available_providers);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -207,6 +224,7 @@ export default function HomePage() {
         setVariant={setVariant}
         provider={provider}
         setProvider={setProvider}
+        availableProviders={availableProviders}
         model={model}
         setModel={setModel}
         inspectorOpen={inspectorOpen}
@@ -286,7 +304,7 @@ export default function HomePage() {
                   >
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-700" />
                     <div>
-                      <div className="font-semibold">Backend Connection Error</div>
+                      <div className="font-semibold">Provider Error</div>
                       <p className="mt-1 text-rose-800">{msg.error}</p>
                     </div>
                   </div>

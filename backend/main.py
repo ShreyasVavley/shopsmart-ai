@@ -107,10 +107,22 @@ async def chat(req: ChatRequest) -> ChatResponse:
             persona=req.persona,
             catalog_items=CATALOG_ITEMS,
         )
-    except httpx.HTTPStatusError as exc:
+    except httpx.ConnectError as exc:
+        if req.provider == "ollama":
+            raise HTTPException(
+                status_code=502,
+                detail="Ollama only runs locally on your machine (localhost:11434) and is unavailable on the cloud server. Please select Groq, Gemini, or Local Simulator.",
+            ) from exc
         raise HTTPException(
             status_code=502,
-            detail=f"LLM provider '{req.provider}' returned HTTP {exc.response.status_code}.",
+            detail=f"Could not connect to provider '{req.provider}'.",
+        ) from exc
+    except httpx.HTTPStatusError as exc:
+        code = exc.response.status_code
+        hint = " (check billing credits or rate limit)" if code == 429 else ""
+        raise HTTPException(
+            status_code=502,
+            detail=f"Provider '{req.provider}' returned HTTP {code}{hint}.",
         ) from exc
     except Exception as exc:
         safe_msg = re.sub(r"(sk-[A-Za-z0-9_-]+|gsk_[A-Za-z0-9_-]+|AQ\.[A-Za-z0-9_.-]+|key=[^&\s]+)", "[REDACTED]", str(exc))
@@ -172,7 +184,9 @@ async def chat(req: ChatRequest) -> ChatResponse:
 
 @app.get("/api/debug", response_model=DebugResponse)
 def debug_telemetry() -> DebugResponse:
-    providers = ["simulator", "ollama"]
+    providers = ["simulator"]
+    if not os.getenv("VERCEL"):
+        providers.append("ollama")
     if os.getenv("OPENAI_API_KEY"):
         providers.append("openai")
     if os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"):
