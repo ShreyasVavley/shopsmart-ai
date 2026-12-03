@@ -25,7 +25,11 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
 CATALOG_PATH = BASE_DIR / "catalog.json"
-EVAL_SUMMARY_PATH = BASE_DIR.parent / "eval" / "results_summary.csv"
+EVAL_SUMMARY_PATH = (
+    BASE_DIR.parent / "eval" / "results_summary.csv"
+    if (BASE_DIR.parent / "eval" / "results_summary.csv").exists()
+    else BASE_DIR / "results_summary.csv"
+)
 
 with open(CATALOG_PATH, "r", encoding="utf-8") as f:
     CATALOG_ITEMS: List[Dict[str, Any]] = json.load(f)

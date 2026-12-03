@@ -1,0 +1,5 @@
+variant,queries,hallucination_rate_pct,hard_constraint_adherence_pct,json_schema_validity_pct,clarification_precision_pct,avg_latency_ms,avg_prompt_tokens,provider
+V1,50,100.0,0.0,0.0,0.0,12.1,43.0,simulator
+V2,50,80.0,14.0,0.0,100.0,12.1,281.0,simulator
+V3,50,0.0,92.0,0.0,100.0,12.2,2338.2,simulator
+V4,50,0.0,100.0,100.0,100.0,18.3,2857.2,simulator

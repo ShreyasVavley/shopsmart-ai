@@ -17,7 +17,10 @@ frontend/out/
 backend/.env
 frontend/.env*.local
 
-# OS / Logs
+# OS / Logs / Vercel
 .DS_Store
 Thumbs.db
 *.log
+.vercel
+backend/.vercel
+frontend/.vercel

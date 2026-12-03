@@ -177,7 +177,7 @@ export default function HomePage() {
       };
       setMessages([...nextHistory, assistantMsg]);
       setActiveTelemetry(data.telemetry);
-      refreshDebugHistory();
+      setTelemetryHistory((prev) => [data.telemetry, ...prev].slice(0, 20));
     } catch (err) {
       const errMsg = err instanceof Error ? err.message : "Failed to connect to FastAPI backend";
       setMessages([
