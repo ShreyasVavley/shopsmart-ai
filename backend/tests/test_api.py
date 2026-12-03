@@ -101,3 +101,12 @@ def test_debug_endpoint():
     data = resp.json()
     assert data["latest"] is not None
     assert "### GROUNDING CATALOG" in data["latest"]["assembled_system_prompt"]
+
+
+def test_schema_handles_omitted_summary():
+    from schemas import ShopSmartResponse
+
+    raw = '{"action":"clarify","parsed_constraints":{"budget_max":200000,"category":"laptop","use_case":null,"must_haves":[]},"clarifying_questions":["What primary use case will you be using the laptop for?"]}'
+    parsed = ShopSmartResponse.model_validate_json(raw)
+    assert parsed.action == "clarify"
+    assert parsed.summary != ""

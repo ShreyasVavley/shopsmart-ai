@@ -51,9 +51,11 @@ const SAMPLE_PROMPTS = [
   },
 ];
 
-const QUICK_CLARIFY_SUGGESTIONS: Record<string, string[]> = {
+const QUICK_CLARIFY_SUGGESTIONS = {
   budget: ["Under ₹5,000", "Under ₹10,000", "Under ₹30,000", "Under ₹55,000"],
-  use_case: ["For workouts", "For travel and ANC", "For gaming", "For coding & office"],
+  laptopUseCase: ["For coding & Docker", "For gaming", "For video editing", "For office & study"],
+  audioUseCase: ["For workouts", "For travel & ANC", "For gaming", "For studio mixing"],
+  generalUseCase: ["For coding & office", "For gaming", "For travel", "As a gift"],
 };
 
 export default function HomePage() {
@@ -186,8 +188,12 @@ export default function HomePage() {
     if (joined.includes("budget")) {
       chips.push(...QUICK_CLARIFY_SUGGESTIONS.budget.slice(0, 3));
     }
-    if (joined.includes("use") || joined.includes("workout") || joined.includes("gaming")) {
-      chips.push(...QUICK_CLARIFY_SUGGESTIONS.use_case.slice(0, 3));
+    if (joined.includes("laptop") || joined.includes("gpu") || joined.includes("ram")) {
+      chips.push(...QUICK_CLARIFY_SUGGESTIONS.laptopUseCase.slice(0, 3));
+    } else if (joined.includes("workout") || joined.includes("headphone") || joined.includes("anc")) {
+      chips.push(...QUICK_CLARIFY_SUGGESTIONS.audioUseCase.slice(0, 3));
+    } else if (joined.includes("use") || joined.includes("gaming")) {
+      chips.push(...QUICK_CLARIFY_SUGGESTIONS.generalUseCase.slice(0, 3));
     }
     return chips;
   };
@@ -429,7 +435,7 @@ export default function HomePage() {
                     ) : (
                       <div className="rounded-2xl border border-amber-300 bg-ivoryCard p-4 shadow-sm">
                         <div className="mb-2 text-[11px] font-semibold text-amber-900">
-                          Plain-text reply ({telem.variant} without JSON schema)
+                          Plain-text reply ({telem.variant})
                         </div>
                         <div className="whitespace-pre-wrap text-sm leading-relaxed text-ink">
                           {resp.raw_text}

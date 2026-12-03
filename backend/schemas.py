@@ -1,5 +1,5 @@
 from typing import Any, Dict, List, Literal, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 PersonaType = Literal["budget_hunter", "tech_analyst", "gift_advisor"]
 VariantType = Literal["V1", "V2", "V3", "V4"]
@@ -24,10 +24,22 @@ class RecommendationItem(BaseModel):
 
 class ShopSmartResponse(BaseModel):
     action: Literal["recommend", "clarify", "no_match"]
-    parsed_constraints: ParsedConstraints
+    parsed_constraints: ParsedConstraints = Field(default_factory=ParsedConstraints)
     clarifying_questions: List[str] = Field(default_factory=list)
     recommendations: List[RecommendationItem] = Field(default_factory=list)
-    summary: str
+    summary: str = ""
+
+    @model_validator(mode="after")
+    def _ensure_summary(self) -> "ShopSmartResponse":
+        if not self.summary.strip():
+            if self.action == "clarify":
+                self.summary = "Share a couple more details below so I can filter the catalog for you."
+            elif self.action == "no_match":
+                self.summary = "No items in the catalog matched all of your constraints."
+            elif self.recommendations:
+                top = self.recommendations[0]
+                self.summary = f"Top pick: {top.name} ({top.sku_id}) at ₹{int(top.price):,}."
+        return self
 
 
 class ChatMessage(BaseModel):
