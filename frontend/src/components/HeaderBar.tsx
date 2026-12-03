@@ -156,9 +156,6 @@ export function HeaderBar({
               <option value="gemini" className="bg-ink text-ivory">
                 Gemini
               </option>
-              <option value="openai" className="bg-ink text-ivory">
-                OpenAI
-              </option>
               <option value="simulator" className="bg-ink text-ivory">
                 Local Simulator
               </option>
@@ -197,8 +194,6 @@ export function HeaderBar({
                   placeholder={
                     provider === "ollama"
                       ? "qwen2.5:0.5b"
-                      : provider === "openai"
-                      ? "gpt-4o-mini"
                       : provider === "gemini"
                       ? "gemini-3-flash-preview"
                       : "openai/gpt-oss-20b"

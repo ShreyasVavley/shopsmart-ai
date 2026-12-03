@@ -65,7 +65,6 @@ export default function HomePage() {
   const [availableProviders, setAvailableProviders] = useState<string[]>([
     "groq",
     "gemini",
-    "openai",
     "simulator",
   ]);
   const [model, setModel] = useState("");
