@@ -7,9 +7,9 @@ import {
   Cpu,
   Database,
   Gift,
-  KeyRound,
   PanelRightOpen,
   RotateCcw,
+  SlidersHorizontal,
   Sparkles,
   Tag,
 } from "lucide-react";
@@ -24,8 +24,6 @@ interface HeaderBarProps {
   setProvider: (pr: ProviderType) => void;
   model: string;
   setModel: (m: string) => void;
-  apiKey: string;
-  setApiKey: (k: string) => void;
   inspectorOpen: boolean;
   setInspectorOpen: (open: boolean) => void;
   onOpenCatalog: () => void;
@@ -55,15 +53,13 @@ export function HeaderBar({
   setProvider,
   model,
   setModel,
-  apiKey,
-  setApiKey,
   inspectorOpen,
   setInspectorOpen,
   onOpenCatalog,
   onOpenBenchmark,
   onResetChat,
 }: HeaderBarProps) {
-  const [showKeyConfig, setShowKeyConfig] = useState(false);
+  const [showModelConfig, setShowModelConfig] = useState(false);
 
   return (
     <header className="sticky top-0 z-30 border-b border-burgundy/40 bg-ink text-ivory shadow-md">
@@ -171,21 +167,24 @@ export function HeaderBar({
             {provider !== "simulator" && (
               <button
                 type="button"
-                onClick={() => setShowKeyConfig((s) => !s)}
-                title="Configure Model & API Key"
+                onClick={() => setShowModelConfig((s) => !s)}
+                title="Configure Model Override (API keys stay on backend)"
                 className="ml-1 rounded p-0.5 text-ivory/70 hover:bg-burgundy/40 hover:text-ivory"
               >
-                <KeyRound className="h-3.5 w-3.5" />
+                <SlidersHorizontal className="h-3.5 w-3.5" />
               </button>
             )}
 
-            {showKeyConfig && provider !== "simulator" && (
+            {showModelConfig && provider !== "simulator" && (
               <div className="absolute right-0 top-11 z-40 w-72 rounded-xl border border-borderWarm bg-ivoryCard p-3.5 text-ink shadow-2xl">
-                <p className="mb-2 text-xs font-semibold text-ink">
-                  Provider Settings ({provider})
+                <p className="mb-1 text-xs font-semibold text-ink">
+                  Model Settings ({provider})
+                </p>
+                <p className="mb-2.5 text-[11px] text-ink/60">
+                  API keys are stored securely on the backend server.
                 </p>
                 <label className="mb-1 block text-[11px] font-medium text-ink/70">
-                  Model Override
+                  Model Override (optional)
                 </label>
                 <input
                   type="text"
@@ -202,23 +201,9 @@ export function HeaderBar({
                   }
                   className="mb-2.5 w-full rounded-lg border border-borderWarm bg-ivory px-2.5 py-1.5 font-mono text-xs text-ink focus:border-burgundy focus:outline-none"
                 />
-                {provider !== "ollama" && (
-                  <>
-                    <label className="mb-1 block text-[11px] font-medium text-ink/70">
-                      API Key (optional if set on server)
-                    </label>
-                    <input
-                      type="password"
-                      value={apiKey}
-                      onChange={(e) => setApiKey(e.target.value)}
-                      placeholder="sk-... / AIza..."
-                      className="mb-2.5 w-full rounded-lg border border-borderWarm bg-ivory px-2.5 py-1.5 font-mono text-xs text-ink focus:border-burgundy focus:outline-none"
-                    />
-                  </>
-                )}
                 <button
                   type="button"
-                  onClick={() => setShowKeyConfig(false)}
+                  onClick={() => setShowModelConfig(false)}
                   className="w-full rounded-lg bg-burgundy py-1.5 text-xs font-medium text-ivory hover:bg-burgundyDark"
                 >
                   Done

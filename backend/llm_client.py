@@ -488,7 +488,7 @@ async def generate_completion(
             resolved_model = model or os.getenv("GEMINI_MODEL", "gemini-3-flash-preview")
             url = (
                 f"https://generativelanguage.googleapis.com/v1beta/models/"
-                f"{resolved_model}:generateContent?key={key}"
+                f"{resolved_model}:generateContent"
             )
             contents = []
             for m in history:
@@ -505,6 +505,7 @@ async def generate_completion(
 
             resp = await client.post(
                 url,
+                headers={"x-goog-api-key": key, "Content-Type": "application/json"},
                 json={
                     "systemInstruction": {"parts": [{"text": system_prompt}]},
                     "contents": contents,

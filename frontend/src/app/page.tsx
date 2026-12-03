@@ -61,7 +61,6 @@ export default function HomePage() {
   const [variant, setVariant] = useState<VariantType>("V4");
   const [provider, setProvider] = useState<ProviderType>("groq");
   const [model, setModel] = useState("");
-  const [apiKey, setApiKey] = useState("");
 
   const [messages, setMessages] = useState<UIMessage[]>([]);
   const [input, setInput] = useState("");
@@ -145,7 +144,6 @@ export default function HomePage() {
           variant,
           provider,
           model: model.trim() || null,
-          api_key: apiKey.trim() || null,
         }),
       });
 
@@ -205,8 +203,6 @@ export default function HomePage() {
         setProvider={setProvider}
         model={model}
         setModel={setModel}
-        apiKey={apiKey}
-        setApiKey={setApiKey}
         inspectorOpen={inspectorOpen}
         setInspectorOpen={setInspectorOpen}
         onOpenCatalog={loadCatalog}

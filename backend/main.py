@@ -1,12 +1,14 @@
 import csv
 import json
 import os
+import re
 import uuid
 from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Deque, Dict, List
 
+import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -105,8 +107,14 @@ async def chat(req: ChatRequest) -> ChatResponse:
             persona=req.persona,
             catalog_items=CATALOG_ITEMS,
         )
+    except httpx.HTTPStatusError as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"LLM provider '{req.provider}' returned HTTP {exc.response.status_code}.",
+        ) from exc
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"LLM provider error: {exc}") from exc
+        safe_msg = re.sub(r"(sk-[A-Za-z0-9_-]+|gsk_[A-Za-z0-9_-]+|AQ\.[A-Za-z0-9_.-]+|key=[^&\s]+)", "[REDACTED]", str(exc))
+        raise HTTPException(status_code=502, detail=f"LLM provider error: {safe_msg}") from exc
 
     expected_budget = extract_budget_from_text(convo_text)
     expected_must_haves = extract_must_haves(convo_text)
