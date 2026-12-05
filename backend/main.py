@@ -13,9 +13,12 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+from bundle_solver import solve_bundle
 from llm_client import _detect_injection, generate_completion
 from prompts import PERSONA_LABELS, PERSONA_PROMPTS, assemble_prompt
 from schemas import (
+    BundleRequest,
+    BundleResponse,
     ChatRequest,
     ChatResponse,
     DebugResponse,
@@ -219,3 +222,14 @@ def get_benchmark_results() -> Dict[str, Any]:
         for row in reader:
             rows.append(row)
     return {"available": True, "rows": rows}
+
+
+@app.post("/api/bundle", response_model=BundleResponse)
+def build_setup_bundle(req: BundleRequest) -> BundleResponse:
+    return solve_bundle(
+        catalog_items=CATALOG_ITEMS,
+        total_budget=req.total_budget,
+        goal=req.goal,
+        persona=req.persona,
+        slots=list(req.slots),
+    )

@@ -3,6 +3,7 @@
 import React from "react";
 import {
   BarChart3,
+  Layers,
   MessageSquare,
   PanelRightOpen,
   Search,
@@ -19,6 +20,7 @@ interface StoreNavbarProps {
   cartCount: number;
   onOpenCart: () => void;
   onOpenChat: () => void;
+  onOpenBundle: () => void;
   onOpenBenchmark: () => void;
   onOpenDebug: () => void;
 }
@@ -32,6 +34,7 @@ export function StoreNavbar({
   cartCount,
   onOpenCart,
   onOpenChat,
+  onOpenBundle,
   onOpenBenchmark,
   onOpenDebug,
 }: StoreNavbarProps) {
@@ -94,12 +97,22 @@ export function StoreNavbar({
 
           <button
             type="button"
+            onClick={onOpenBundle}
+            title="Build a complete multi-item setup within your budget"
+            className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-charcoal px-2.5 py-1.5 text-xs font-medium text-ivory/90 transition hover:border-burgundyLight/60 hover:text-ivory"
+          >
+            <Layers className="h-3.5 w-3.5 text-burgundyLight" />
+            <span className="hidden lg:inline">Setup Builder</span>
+          </button>
+
+          <button
+            type="button"
             onClick={onOpenBenchmark}
-            title="View V1-V4 Benchmark Results"
+            title="Live V1 vs V4 Duel & Benchmark Results"
             className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-charcoal px-2.5 py-1.5 text-xs font-medium text-ivory/85 transition hover:border-burgundyLight/60 hover:text-ivory"
           >
             <BarChart3 className="h-3.5 w-3.5" />
-            <span className="hidden xl:inline">Benchmarks</span>
+            <span className="hidden xl:inline">Arena</span>
           </button>
 
           <button

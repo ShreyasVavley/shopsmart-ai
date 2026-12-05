@@ -91,3 +91,31 @@ class DebugResponse(BaseModel):
     history: List[TelemetryRecord] = Field(default_factory=list)
     catalog_count: int
     available_providers: List[str]
+
+
+class BundleRequest(BaseModel):
+    total_budget: float = Field(..., gt=0, le=1000000)
+    goal: Literal["coding", "gaming", "creative", "student", "gift"] = "coding"
+    persona: PersonaType = "tech_analyst"
+    slots: List[Literal["laptop", "monitor", "audio", "keyboard", "mouse", "ergonomics"]] = Field(
+        default_factory=lambda: ["laptop", "monitor", "audio", "keyboard", "mouse"]
+    )
+
+
+class BundleSlot(BaseModel):
+    slot: str
+    selected: Dict[str, Any]
+    rationale: str
+    alternatives: List[Dict[str, Any]] = Field(default_factory=list)
+
+
+class BundleResponse(BaseModel):
+    feasible: bool
+    total_budget: float
+    total_cost: float
+    remaining_budget: float
+    min_required_budget: float
+    goal: str
+    persona: PersonaType
+    slots: List[BundleSlot] = Field(default_factory=list)
+    summary: str

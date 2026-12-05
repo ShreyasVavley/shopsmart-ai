@@ -110,3 +110,33 @@ def test_schema_handles_omitted_summary():
     parsed = ShopSmartResponse.model_validate_json(raw)
     assert parsed.action == "clarify"
     assert parsed.summary != ""
+
+
+def test_bundle_feasible_and_infeasible():
+    ok = client.post(
+        "/api/bundle",
+        json={
+            "total_budget": 85000,
+            "goal": "coding",
+            "persona": "tech_analyst",
+            "slots": ["laptop", "monitor", "audio", "keyboard", "mouse"],
+        },
+    )
+    assert ok.status_code == 200
+    data = ok.json()
+    assert data["feasible"] is True
+    assert data["total_cost"] <= 85000
+    assert len(data["slots"]) == 5
+
+    fail = client.post(
+        "/api/bundle",
+        json={
+            "total_budget": 15000,
+            "goal": "coding",
+            "persona": "budget_hunter",
+            "slots": ["laptop", "monitor"],
+        },
+    )
+    assert fail.status_code == 200
+    assert fail.json()["feasible"] is False
+    assert fail.json()["min_required_budget"] > 15000

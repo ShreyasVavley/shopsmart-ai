@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Check, MessageSquare, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Layers, MessageSquare, ShieldCheck, Swords } from "lucide-react";
 import { AblationModal } from "@/components/AblationModal";
+import { BundleBuilderModal } from "@/components/BundleBuilderModal";
 import { CartDrawer } from "@/components/CartDrawer";
 import { ChatWidget } from "@/components/ChatWidget";
 import { PromptInspectorDrawer } from "@/components/PromptInspectorDrawer";
@@ -52,6 +53,7 @@ export default function HomePage() {
   const [activeTelemetry, setActiveTelemetry] = useState<TelemetryRecord | null>(null);
   const [telemetryHistory, setTelemetryHistory] = useState<TelemetryRecord[]>([]);
   const [benchmarkOpen, setBenchmarkOpen] = useState(false);
+  const [bundleOpen, setBundleOpen] = useState(false);
   const [benchmarkRows, setBenchmarkRows] = useState<BenchmarkSummaryRow[]>([]);
   const [benchmarkAvailable, setBenchmarkAvailable] = useState(false);
 
@@ -123,6 +125,23 @@ export default function HomePage() {
     });
     setAddedToast(`${item.name} added to cart`);
     setTimeout(() => setAddedToast(null), 2200);
+  };
+
+  const addBundleToCart = (bundleItems: CatalogItem[]) => {
+    setCart((prev) => {
+      const next = [...prev];
+      for (const item of bundleItems) {
+        const idx = next.findIndex((c) => c.item.sku_id === item.sku_id);
+        if (idx >= 0) {
+          next[idx] = { ...next[idx], quantity: next[idx].quantity + 1 };
+        } else {
+          next.push({ item, quantity: 1 });
+        }
+      }
+      return next;
+    });
+    setAddedToast(`Added ${bundleItems.length}-piece setup to cart`);
+    setTimeout(() => setAddedToast(null), 2500);
   };
 
   const updateCartQty = (skuId: string, delta: number) => {
@@ -238,6 +257,7 @@ export default function HomePage() {
         cartCount={cartCount}
         onOpenCart={() => setCartOpen(true)}
         onOpenChat={() => setChatOpen(true)}
+        onOpenBundle={() => setBundleOpen(true)}
         onOpenBenchmark={loadBenchmark}
         onOpenDebug={() => setInspectorOpen(true)}
       />
@@ -270,12 +290,19 @@ export default function HomePage() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setActiveCategory("Electronics");
-                }}
+                onClick={() => setBundleOpen(true)}
+                className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-xs font-semibold text-ivory shadow-sm transition hover:bg-charcoal"
+              >
+                <Layers className="h-4 w-4 text-burgundyLight" />
+                Build Full Setup
+              </button>
+              <button
+                type="button"
+                onClick={loadBenchmark}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-borderWarm bg-ivoryCard px-4 py-2.5 text-xs font-semibold text-ink transition hover:border-burgundy/50"
               >
-                Browse Laptops &amp; Monitors
+                <Swords className="h-3.5 w-3.5 text-burgundy" />
+                Live V1 vs V4 Duel
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -416,6 +443,14 @@ export default function HomePage() {
         onClose={() => setBenchmarkOpen(false)}
         rows={benchmarkRows}
         available={benchmarkAvailable}
+        provider={provider}
+      />
+
+      <BundleBuilderModal
+        open={bundleOpen}
+        onClose={() => setBundleOpen(false)}
+        persona={persona}
+        onAddBundleToCart={addBundleToCart}
       />
     </div>
   );

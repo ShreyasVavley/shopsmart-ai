@@ -95,3 +95,22 @@ export interface CartItem {
   item: CatalogItem;
   quantity: number;
 }
+
+export interface BundleSlot {
+  slot: string;
+  selected: CatalogItem;
+  rationale: string;
+  alternatives: CatalogItem[];
+}
+
+export interface BundleResponse {
+  feasible: boolean;
+  total_budget: number;
+  total_cost: number;
+  remaining_budget: number;
+  min_required_budget: number;
+  goal: string;
+  persona: PersonaType;
+  slots: BundleSlot[];
+  summary: string;
+}
